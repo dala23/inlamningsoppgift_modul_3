@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 //Själva spelplanen där alla rutor ska finnas
 public class Board {
 
@@ -37,6 +40,45 @@ public class Board {
 
     public int getColumns() {
         return columns;
+    }
+
+    //Hittar alla rutor som ligger runt en viss position och returnerar det som en lista.
+    //Används av reveal() för att räkna minor runt en ruta
+    public List<Square> getAdjacentSquares(int row, int column) {
+
+       //Tom lista som fylls med grannar
+        List<Square> adjacentSquares = new ArrayList<>();
+
+
+        //Går igenom rutnätet 3x3 runt positionen.
+        //r går igenom raden ovanför, samma och den under
+        //c går igenom kolumnen till vänster, samma och den till höger
+        for (int r = row - 1; r <= row + 1; r++) {
+            for (int c = column - 1; c <= column + 1; c++) {
+                if (r == row && c == column) {
+                    //Så att den inte räknar sig själv som granne
+                    continue;
+                } else if (!isInside(r, c)) {
+                    //Om rutan inte ligger på spelplanen hoppas den över
+                    continue;
+                } else {
+                    //Rutan är en granne som uppfyller kraven och läggs till i listan
+                    adjacentSquares.add(squares[r][c]);
+
+                }
+            }
+        }
+        return adjacentSquares;
+    }
+
+    //Kollar om en position faktiskt ligger på spelplanen
+    //Både rad och kolumn måste vara minst 0 och mindre än antalet rader och kolumner
+    //Private för att bara board ska använda metoden
+    private boolean isInside(int row, int column) {
+        if (row >= 0 && row < rows && column >= 0 && column < columns) {
+            return true;
+        }
+        return false;
     }
 
 
