@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 //Själva spelplanen där alla rutor ska finnas
 public class Board {
@@ -8,6 +9,8 @@ public class Board {
     private int rows;
     private int columns;
     private int mineCount;
+    //Slumptalsgenerator för placering av minor
+    private Random random = new Random();
 
     //Skapar spelplanen med en konstruktor istället så behöver den inte alltid vara 9x9.
     public Board(int rows, int columns, int mineCount) {
@@ -46,7 +49,7 @@ public class Board {
     //Används av reveal() för att räkna minor runt en ruta
     public List<Square> getAdjacentSquares(int row, int column) {
 
-       //Tom lista som fylls med grannar
+        //Tom lista som fylls med grannar
         List<Square> adjacentSquares = new ArrayList<>();
 
 
@@ -81,5 +84,50 @@ public class Board {
         return false;
     }
 
+    //Placerar rätt antal minor på random platser på spelplanen
+    //Safeguard för att första rutan som klickas aldrig är en mina
+    public void placeMines(int safeRow, int safeColumn) {
 
+        int placedMines = 0;
+        //While istället för for då antal försök är okänt
+        while (placedMines < mineCount) {
+            int row = random.nextInt(rows);
+            int column = random.nextInt(columns);
+            Square square = squares[row][column];
+
+            if (square.isMine()) {
+                //Om rutan redan har en mina försöker igen
+                continue;
+            } else if (row == safeRow && column == safeColumn) {
+                //Om det klickas på första rutan igen (safeRow, safeColumn) försöker igen
+                continue;
+            } else {
+                //Rutan godkänd. Lägger till en mina till placedMines
+                square.setMine(true);
+                placedMines++;
+            }
+        }
+        calculateNearbyMines();
+    }
+
+    //Räknare för varje ruta hur många av grannarna som innehåller en mina
+    private void calculateNearbyMines() {
+        //Går igenom alla rutor på spelplanen rad efter rad
+        for (int row = 0; row < rows; row++) {
+            for (int column = 0; column < columns; column++) {
+                //Nollställs för varje ruta
+                int count = 0;
+
+                //Går igenom rutans grannar och räknar minor
+                for (Square adjacent : getAdjacentSquares(row, column)) {
+                    if (adjacent.isMine()) {
+                        count++;
+                    }
+                }
+
+                //Alla grannar räknade. Sparar hur många grannar som är minor
+                squares[row][column].setNearbyMines(count);
+            }
+        }
+    }
 }
