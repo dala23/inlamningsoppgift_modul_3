@@ -11,6 +11,10 @@ public class Board {
     private int mineCount;
     //Slumptalsgenerator för placering av minor
     private Random random = new Random();
+    //Ny boolean för att sätta true att minor har placerats efter första klicket
+    private boolean minesPlaced = false;
+    //Ny boolean för att visa game over om spelaren klickar på en mina
+    private boolean gameOver = false;
 
     //Skapar spelplanen med en konstruktor istället så behöver den inte alltid vara 9x9.
     public Board(int rows, int columns, int mineCount) {
@@ -86,7 +90,7 @@ public class Board {
 
     //Placerar rätt antal minor på random platser på spelplanen
     //Safeguard för att första rutan som klickas aldrig är en mina
-    public void placeMines(int safeRow, int safeColumn) {
+    private void placeMines(int safeRow, int safeColumn) {
 
         int placedMines = 0;
         //While istället för for då antal försök är okänt

@@ -4,8 +4,6 @@ public class Main {
 
         //Skapar spelplanen med 9 rader, 9 kolumner. Bestämmer att det ska finnas 10 minor.
         Board board = new Board(9, 9, 10);
-        //Ruta 4,4 simuleras som det första klicket. Kommer få safeRow och safeColumn
-        board.placeMines(4, 4);
 
         //Skriver ut spelplanen med minor som text i konsolen
         //* är en mina och siffran är hur många minor som finns runt rutan
