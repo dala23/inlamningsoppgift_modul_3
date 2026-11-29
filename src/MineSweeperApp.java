@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 //Nya importer
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
+import javafx.scene.layout.HBox;
 
 //JavaFX. Det spelaren faktiskt ser och klickar på
 //Har ingen egen spellogik, den ligger i Board och Square
@@ -25,6 +26,8 @@ public class MineSweeperApp extends Application {
     private GridPane gridPane;
     //Lägger till utskrift för miniräknaren
     private Label mineCounterLabel;
+    //Ny Label visar Du vann eller Game over
+    private Label statusLabel;
 
     @Override
     public void start(Stage stage) {
@@ -37,8 +40,15 @@ public class MineSweeperApp extends Application {
         root.setCenter(gridPane);
         //Lägger till miniräknaren i toppen av fönstret
         mineCounterLabel = new Label();
-        root.setTop(mineCounterLabel);
+        statusLabel = new Label();
+        Button newGameButton = new Button("Nytt Spel");
+        newGameButton.setOnAction(event -> newGame());
+
+        //Lägger till översta raden med miniräknaren, nytt spel och statustexten brevid varandra
+        HBox topBar = new HBox(10, mineCounterLabel, newGameButton, statusLabel);
+        root.setTop(topBar);
         updateMineCounter();
+
 
         //Ny Scene som får samma storlek som knapparna behöver
         Scene scene = new Scene(root);
@@ -88,6 +98,7 @@ public class MineSweeperApp extends Application {
     private void handleLeftClick(int row, int column) {
         board.openSquare(row, column);
         updateButtons();
+        updateStatus();
     }
 
     //Körs när spelaren högerklickar. Board sätter dit eller tar bort flaggan
@@ -101,18 +112,29 @@ public class MineSweeperApp extends Application {
         mineCounterLabel.setText("Minor: " + board.getRemainingMines());
     }
 
-    //Går igenom alla rutor och får knapparna att visa rutans läge
-    private void updateButtons() {
-        for (int row = 0; row < ROWS; row++) {
-            for (int column = 0; column < COLUMNS; column++) {
-                updateButton(buttons[row][column], board.getSquare(row, column));
-            }
+    //Visar om spelet är vunnet eller förlorat
+    private void updateStatus() {
+        if (board.isGameOver()) {
+            statusLabel.setText("Game Over! Du klickade på en mina.");
+        } else if (board.hasWon()) {
+            statusLabel.setText("Grattis! Du vann!");
+        } else {
+            statusLabel.setText("");
         }
     }
 
-    //Visar rutans läge på knappen
+    //Knapp för att starta ett nytt spel
+    private void newGame() {
+        board = new Board(ROWS, COLUMNS, MINES);
+        updateButtons();
+        updateMineCounter();
+        updateStatus();
+    }
+
+    //Visar en rutas status på knappen
     private void updateButton(Button button, Square square) {
         boolean showMine = square.isMine() && (square.isRevealed() || board.isGameOver());
+
         if (showMine) {
             button.setText("*");
             button.setStyle("-fx-background-color: salmon;");
@@ -122,8 +144,18 @@ public class MineSweeperApp extends Application {
             button.setStyle("-fx-background-color: lightgray;");
         } else if (square.isFlagged()) {
             button.setText("F");
+            button.setStyle("");
         } else {
             button.setText("");
+            button.setStyle("");
+        }
+    }
+
+    private void updateButtons() {
+        for (int row = 0; row < ROWS; row++) {
+            for (int column = 0; column < COLUMNS; column++) {
+                updateButton(buttons[row][column], board.getSquare(row, column));
+            }
         }
     }
 

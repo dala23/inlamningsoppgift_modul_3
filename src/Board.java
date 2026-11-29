@@ -15,8 +15,10 @@ public class Board {
     private boolean minesPlaced = false;
     //Ny boolean för att visa game over om spelaren klickar på en mina
     private boolean gameOver = false;
-    //Nu int antal flaggor som spelaren har placerat ut
+    //Ny int antal flaggor som spelaren har placerat ut
     private int flagCount = 0;
+    //Ny boolean som är true när alla säkra rutor är öppnade
+    private boolean gameWon = false;
 
     //Skapar spelplanen med en konstruktor istället så behöver den inte alltid vara 9x9.
     public Board(int rows, int columns, int mineCount) {
@@ -142,7 +144,7 @@ public class Board {
         Square square = squares[row][column];
 
         //Inget händer om spelet är slut ELLER rutan är flaggad
-        if (gameOver || square.isFlagged()) {
+        if (gameOver || gameWon || square.isFlagged()) {
             return;
         }
 
@@ -161,6 +163,7 @@ public class Board {
         }
         //Öppnar och visar rutan och grannarna om den är tom
         reveal(square);
+        checkWin();
     }
 
     //Returnerar Game Over om gameOver är sant
@@ -192,7 +195,7 @@ public class Board {
 
 
         //Öppnade rutor kan inte flaggas och inget händer om det är game over
-        if (gameOver || square.isRevealed()) {
+        if (gameOver || gameWon || square.isRevealed()) {
             return;
         }
 
@@ -210,5 +213,23 @@ public class Board {
         return mineCount - flagCount;
     }
 
+    //Condition för att vinna spelet. Vinner när alla rutor utan minor är öppnade
+    private void checkWin() {
+        for (int row = 0; row < rows; row++) {
+            for (int column = 0; column < columns; column++) {
+                Square square = squares[row][column];
+                //Finns det en säker ruta kvar fortsätter spelet
+                if (!square.isMine() && !square.isRevealed()) {
+                    return;
+                }
+            }
+        }
+        //Annars är spelet vinnet
+        gameWon = true;
+    }
+
+    public boolean hasWon() {
+        return gameWon;
+    }
 
 }
