@@ -134,4 +134,55 @@ public class Board {
             }
         }
     }
+
+    //Öppnar rutan spelaren klickade på
+    public void openSquare(int row, int column) {
+        Square square = squares[row][column];
+
+        //Inget händer om spelet är slut ELLER rutan är flaggad
+        if (gameOver || square.isFlagged()) {
+            return;
+        }
+
+        //Om det inte placerats minor redan, placera minor och sätt true.
+        //Sker vid första klicket. Denna ruta blir även safe från att ha en mina
+        if (!minesPlaced) {
+            placeMines(row, column);
+            minesPlaced = true;
+        }
+
+        //Game over om man klickar på en mina
+        if (square.isMine()) {
+            square.setRevealed(true);
+            gameOver = true;
+            return;
+        }
+        //Öppnar och visar rutan och grannarna om den är tom
+        reveal(square);
+    }
+
+    //Returnerar Game Over om gameOver är sant
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    //Metoden för att öppna rutan om den har 0 minor runt sig
+    //Öppnar också grannarna som kan fortsätta att öppna sina respektive grannar
+    public void reveal(Square square) {
+        if (square.isRevealed() || square.isFlagged()) {
+            return;
+        }
+        square.setRevealed(true);
+        if (square.getNearbyMines() == 0) {
+            List<Square> adjacentSquares =
+                    getAdjacentSquares(square.getRow(), square.getColumn());
+
+            for (Square adjacent : adjacentSquares) {
+                reveal(adjacent);
+
+            }
+        }
+    }
+
+
 }
