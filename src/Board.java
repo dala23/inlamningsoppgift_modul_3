@@ -189,25 +189,20 @@ public class Board {
     //Sätter eller tar bort en flagga på en rutan som inte är revealed
     public void toggleFlag(int rows, int column) {
         Square square = squares[rows][column];
-    }
 
-    //Öppnade rutor kan inte flaggas och inget händer om det är game over
-    if(gameOver ||square.isRevealed())
 
-    {
-        return;
-    }
+        //Öppnade rutor kan inte flaggas och inget händer om det är game over
+        if (gameOver || square.isRevealed()) {
+            return;
+        }
 
-    if(square.isFlagged())
-
-    {
-        squares.setFlagged(false);
-        flagCount++;
-    } else
-
-    {
-        square.setFlagged(true);
-        flagCount++;
+        if (square.isFlagged()) {
+            square.setFlagged(false);
+            flagCount--;
+        } else {
+            square.setFlagged(true);
+            flagCount++;
+        }
     }
 
     //Miniräknare för att visa antal minor minus antal flaggor
