@@ -15,6 +15,8 @@ public class Board {
     private boolean minesPlaced = false;
     //Ny boolean för att visa game over om spelaren klickar på en mina
     private boolean gameOver = false;
+    //Nu int antal flaggor som spelaren har placerat ut
+    private int flagCount = 0;
 
     //Skapar spelplanen med en konstruktor istället så behöver den inte alltid vara 9x9.
     public Board(int rows, int columns, int mineCount) {
@@ -182,6 +184,35 @@ public class Board {
 
             }
         }
+    }
+
+    //Sätter eller tar bort en flagga på en rutan som inte är revealed
+    public void toggleFlag(int rows, int column) {
+        Square square = squares[rows][column];
+    }
+
+    //Öppnade rutor kan inte flaggas och inget händer om det är game over
+    if(gameOver ||square.isRevealed())
+
+    {
+        return;
+    }
+
+    if(square.isFlagged())
+
+    {
+        squares.setFlagged(false);
+        flagCount++;
+    } else
+
+    {
+        square.setFlagged(true);
+        flagCount++;
+    }
+
+    //Miniräknare för att visa antal minor minus antal flaggor
+    public int getRemainingMines() {
+        return mineCount - flagCount;
     }
 
 

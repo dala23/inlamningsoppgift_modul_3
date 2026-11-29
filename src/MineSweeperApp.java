@@ -67,11 +67,12 @@ public class MineSweeperApp extends Application {
             }
         }
     }
+
     //Ändrade så att den körs vid vänsterklick och knapparna kan visa olika saker
     //Beroende på värdet de har från Board
     private void handleLeftClick(int row, int column) {
-    board.openSquare(row, column);
-    updateButtons();
+        board.openSquare(row, column);
+        updateButtons();
     }
 
     //Går igenom alla rutor och får knapparna att visa rutans läge
