@@ -1,16 +1,12 @@
-//Själva rutan på spelplanen
 public class Square {
 
-    //Privata fält som andra klasser bara kan läsa och ändra via metoder
-    private boolean mine;       //True om ruten har en mina
-    private boolean revealed;   //True om har öppnats/klickats på
-    private boolean flagged;    //True om spelaren har satt en flagga i rutan
-    private int row;            //Raden rutan ligger på
-    private int column;         //Kolumnen rutan ligger på
-    private int nearbyMines;    //Hur månag minor som gränsar till rutan
+    private boolean mine;
+    private boolean revealed;
+    private boolean flagged;
+    private int row;
+    private int column;
+    private int nearbyMines;
 
-    //Konstruktorn körs när en ny ruta skapas med new Square. Måste skapas med en rad och en kolumn
-    //De andra fälten får standardvärden false och 0.
     public Square(int row, int column) {
         this.row = row;
         this.column = column;
