@@ -67,9 +67,35 @@ public class MineSweeperApp extends Application {
             }
         }
     }
-    //Skapar metoden för vänsterklicket
+    //Ändrade så att den körs vid vänsterklick och knapparna kan visa olika saker
+    //Beroende på värdet de har från Board
     private void handleLeftClick(int row, int column) {
-        buttons[row][column].setText(row + "," + column);
+    board.openSquare(row, column);
+    updateButtons();
+    }
+
+    //Går igenom alla rutor och får knapparna att visa rutans läge
+    private void updateButtons() {
+        for (int row = 0; row < ROWS; row++) {
+            for (int column = 0; column < COLUMNS; column++) {
+                updateButton(buttons[row][column], board.getSquare(row, column));
+            }
+        }
+    }
+
+    //Visar rutans läge på knappen
+    private void updateButton(Button button, Square square) {
+        boolean showMine = square.isMine() && (square.isRevealed() || board.isGameOver());
+        if (showMine) {
+            button.setText("*");
+            button.setStyle("-fx-background-color: salmon;");
+        } else if (square.isRevealed()) {
+            int mines = square.getNearbyMines();
+            button.setText(mines > 0 ? String.valueOf(mines) : "");
+            button.setStyle("-fx-background-color: lightgray;");
+        } else {
+            button.setText("");
+        }
     }
 
     public static void main(String[] args) {
